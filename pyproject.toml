@@ -1,0 +1,46 @@
+[tool.poetry]
+name = "fastapi-worker-pipeline"
+version = "0.1.0"
+description = "Template Method pattern for building data processing pipelines with FastAPI"
+authors = ["Your Name <your@email.com>"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/nanwio/fastapi-worker-pipeline"
+repository = "https://github.com/nanwio/fastapi-worker-pipeline"
+keywords = ["fastapi", "pipeline", "etl", "worker", "async", "template-method"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: FastAPI",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+packages = [{include = "worker_pipeline", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+sqlalchemy = {version = "^2.0", optional = true}
+
+[tool.poetry.extras]
+sqlalchemy = ["sqlalchemy"]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+pytest-cov = "^4.1"
+ruff = "^0.8"
+mypy = "^1.13"
+sqlalchemy = "^2.0"
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
